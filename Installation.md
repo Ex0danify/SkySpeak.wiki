@@ -2,13 +2,13 @@ SkySpeak runs as one Node.js process. It serves the web app and holds the TeamSp
 
 | Method | Suited for | Needs |
 | --- | --- | --- |
-| Docker Compose | A server that runs SkySpeak permanently | Docker Engine with the Compose plugin |
+| Docker Compose | A server that runs SkySpeak permanently | Docker Engine with the Compose plugin, on x64 or arm64 |
 | Release package | Running without installing Node.js | Windows x64 or Linux x64 |
 | From source | Development | Node.js 22.5 or newer and Git |
 
-No container image is published yet. Docker Compose builds one from the repository.
-
 ## Docker Compose
+
+The image is published on [Docker Hub](https://hub.docker.com/r/ex0danify/skyspeak) as `ex0danify/skyspeak`, for x64 and arm64. The `docker-compose.yml` in the repository pins the release it belongs to.
 
 ```bash
 git clone --depth 1 https://github.com/Ex0danify/SkySpeak.git
@@ -17,11 +17,15 @@ cp .env.example .env
 mkdir data
 ```
 
-Set `SKYSPEAK_ADMIN_PASSWORD` in `.env`, at least 12 characters, then build and start the container:
+Set `SKYSPEAK_ADMIN_PASSWORD` in `.env`, at least 12 characters, then start the container:
 
 ```bash
-docker compose up -d --build
+docker compose up -d
 ```
+
+Releases up to 0.11.0 have no published image. Their `docker-compose.yml` has `build: .` instead of `image:`, and `docker compose up -d --build` builds the image from the repository.
+
+Besides its exact version, each release is tagged with its minor version, such as `0.12`, which follows the patch releases, and with `latest`. Until 1.0 a new minor version can break the configuration and the database, so prefer a pinned version over `latest`.
 
 The container uses host networking. That way it reaches a TeamSpeak server on the same host, and the WebRTC ports need no mapping. It runs as the user `SKYSPEAK_UID`:`SKYSPEAK_GID` from `.env` (1000 by default), which must be able to write to `data/`. `id -u` and `id -g` show your own ids.
 

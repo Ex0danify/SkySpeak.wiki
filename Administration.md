@@ -48,18 +48,19 @@ export SKYSPEAK_RELAY_ALLOW_PRIVATE='0'
 
 On Windows, set the same variables in PowerShell with `$env:SKYSPEAK_MODE = "relay"` and so on, then run `.\runtime\node.exe .\dist\index.js`.
 
-With Docker, build the image in a clone of the repository first:
+With Docker, replace `<version>` with the release to run, such as the one in `docker-compose.yml`:
 
 ```bash
-docker build -t skyspeak .
 docker run -d --name skyspeak-relay --restart unless-stopped --network host \
   -e SKYSPEAK_MODE=relay \
   -e SKYSPEAK_RELAY_TOKEN='replace-with-a-long-random-token' \
   -e SKYSPEAK_RELAY_HOST='0.0.0.0' \
   -e SKYSPEAK_RELAY_PORT='39087' \
   -e SKYSPEAK_RELAY_ALLOW_PRIVATE='0' \
-  skyspeak
+  ex0danify/skyspeak:<version>
 ```
+
+Releases up to 0.11.0 have no published image. For those, run `docker build -t skyspeak .` in a clone of the repository first and use `skyspeak` as the image.
 
 From source, run `npm ci --ignore-scripts` and `npm run build:gateway`, set the variables and start `node dist/index.js`.
 

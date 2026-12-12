@@ -4,8 +4,11 @@ Back up the data folder before every upgrade, see [Administration](Administratio
 
 ```bash
 git pull --ff-only
-docker compose up -d --build
+docker compose pull
+docker compose up -d
 ```
+
+`git pull` moves the image tag in `docker-compose.yml` to the latest release. If the file still has `build: .` instead of `image:`, there is no published image yet, so run `docker compose up -d --build` instead of the last two commands.
 
 ## Release package
 

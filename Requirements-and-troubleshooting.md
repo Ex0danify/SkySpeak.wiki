@@ -2,7 +2,7 @@
 
 | Area | Requirement |
 | --- | --- |
-| Gateway host | Docker, a Windows x64 or Linux x64 machine for the release package, or Node.js 22.5 or newer |
+| Gateway host | Docker on x64 or arm64, a Windows x64 or Linux x64 machine for the release package, or Node.js 22.5 or newer |
 | TeamSpeak | The gateway host must reach the TeamSpeak server, on UDP 9987 unless it uses another port. TeamSpeak 3 and TeamSpeak 6 servers both work, the protocol is detected automatically |
 | IPv6 | Supported. The host or container needs routed IPv6. Write literal addresses as `[2001:db8::1]:9987` |
 | Browser | A current Chrome or Edge. The microphone and audio sharing need HTTPS. Sharing audio works on desktop browsers only and needs WebRTC on the gateway |
